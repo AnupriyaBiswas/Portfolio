@@ -3,6 +3,22 @@ import Image from "next/image";
 
 const Experience = () => {
   const experiences = [
+    
+    {
+      company: "Samsung R&D",
+      role: "Research Intern",
+      duration: "January 2025 — Present",
+      location: "Bangalore, Karnataka",
+      responsibilities: [
+        "Worked on a project involving the development of a web application using React and .NET.",
+        "Collaborated with team members to design and implement user interfaces.",
+        "Designed APIs for the .NET backend.",
+        "Participated in code reviews and contributed to improving code quality."
+      ],
+      image: "/assets/hammock.png",
+      logo: "/assets/Samsung.png",
+      technologies: ["React", ".NET", "C#", "SQL"]
+    },
     {
       company: "Wisdmlabs",
       role: "Full-Stack Developer Intern",
@@ -13,7 +29,10 @@ const Experience = () => {
         "Worked on both front-end and back-end tasks using JavaScript, HTML, and CSS.",
         "Gained hands-on experience with WordPress architecture, hooks, and plugin lifecycle.",
         "Collaborated with senior developers in an Agile environment to deliver timely updates and feature rollouts."
-      ]
+      ],
+      image: "/assets/bubble.png",
+      logo: "/assets/Wisdmlabs.png",
+      technologies: ["WordPress", "JavaScript", "HTML", "CSS"]
     }
   ];
 
@@ -49,8 +68,8 @@ const Experience = () => {
                     {/* Company Logo and Name */}
                     <div className="flex items-center gap-4 mb-4">
                       <Image
-                        src="/assets/Wisdmlabs.png"
-                        alt="Wisdmlabs Logo"
+                        src={exp.logo}
+                        alt="Company Logo"
                         width={40}
                         height={40}
                         className="w-10 h-10 object-contain rounded-lg"
@@ -71,9 +90,9 @@ const Experience = () => {
 
                   {/* Hammock Image - aligned to bottom */}
                   <div className="hidden lg:flex justify-center items-end flex-grow">
-                    <Image
-                      src="/assets/hammock.png"
-                      alt="Hammock"
+                    <Image                      
+                      src={exp.image}
+                      alt="Astronaut Image"
                       width={360}
                       height={240}
                       className="w-45 h-auto object-contain opacity-60"
@@ -108,7 +127,7 @@ const Experience = () => {
                     {/* Skills */}
                     <div className="mt-8">
                       <div className="flex flex-wrap gap-2">
-                        {["WordPress", "JavaScript", "HTML", "CSS", "javaScript", "Agile"].map((skill, idx) => (
+                        {exp.technologies.map((skill, idx) => (
                           <span
                             key={idx}
                             className="px-3 py-1 bg-orange-500/20 text-orange-300 text-sm rounded-full border border-orange-500/30"
